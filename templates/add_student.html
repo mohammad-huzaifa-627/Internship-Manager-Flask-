@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Student Form{% endblock %}
+
+{% block content %}
+<p></p>
+<form action="/new_student" method="post">
+<input type="text" name="name" placeholder="Name">
+<input type="number" name="age" placeholder="Age">
+<p>Gender</p>
+<label for="option1">Male</label>
+<input type="radio" name="gender" id="option1" value="Male">
+<label for="option2">Female</label>
+<input type="radio" name="gender" id="option2" value="Female">
+<input type="text" name="class_name" placeholder="Class">
+<textarea  name="description" placeholder="Description" rows="5" cols="40"></textarea>
+<input type="text" name="interests" placeholder="Interests">
+<input type="text" name="career_choice" placeholder="Career Choices">
+<input type="text" name="prf_pic" placeholder="profile_pic"> 
+
+<button type="submit">Save Profile</button>
+
+</form>
+
+{% endblock %}

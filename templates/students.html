@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Students{% endblock %}
+
+
+{% block content %}
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p style = "color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<ul>
+    {% for student in students %}
+    <li>{{ student.name }} - {{student.class_name}}</li>
+    <form action="{{url_for('delete_student', student_id = student.id) }}" method = 'post' style="display: inline;">
+        <button type="submit">Delete</button>
+    </form>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('new_student_form') }}">Add new Student!</a>
+
+
+
+{% endblock %}

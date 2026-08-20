@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href="{{url_for('static', filename='style.css') }}">
+    <title>{% block title %}Internship Manager{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for ('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for ('students') }}">Students</a>
+        <a href="{{ url_for ('account') }}">Account</a>
+        <a href="{{ url_for ('logout') }}" style="color: red;">Logout</a>
+    </nav>
+
+<main>
+    {% block content %} {% endblock %}
+</main>
+
+</body>
+</html>
