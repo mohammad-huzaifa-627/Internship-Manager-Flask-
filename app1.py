@@ -119,7 +119,27 @@ def delete_student(student_id):
     flash(f'{student.name} has been deleted!')
     return redirect(url_for('students'))
 
+@app.route("/students/<int:student_id>/edit", methods = ['POST','GET'])
+def edit_student(student_id):
+    if 'user_id' not in session:
+        return redirect(url_for('home'))
+    student = Student.query.get_or_404(student_id)
+    if student.user_id != session['user_id']:
+        return "Not Authorized", 403
+    if request.method == "POST":
+        student.name = request.form["name"]
+        student.age = request.form["age"]
+        student.gender = request.form["gender"]
+        student.class_name = request.form["class_name"]
+        student.description = request.form["description"]
+        student.interests = request.form["interests"]
+        student.career_choice = request.form["career_choice"]
 
+        db.session.commit()
+        flash(f"{student.name}'s profile has been updated.")
+        return redirect(url_for('students'))
+
+    return render_template("edit_student.html", student = student)
 
 
 @app.route("/account")

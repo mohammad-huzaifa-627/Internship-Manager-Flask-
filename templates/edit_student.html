@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+
+<form action = "{{url_for('edit_student', student_id = student.id) }}" method = 'post'>
+    <input type="text" name = 'name' value = '{{student.name}}'>
+    <input type="number" name = 'age' value = '{{student.age}}'>
+
+    <p>Gender</p>
+    <label for ="option1">Male</label>
+    <input type ='radio' name = 'gender' id="option1" value = "Male" {% if student.gender == "Male" %}checked{% endif %}>
+    <label for="option2"> Female</label>
+    <input type ='radio' name = 'gender' id="option2" value = "Female" {% if student.gender == "Female" %}checked{% endif %}>
+    
+    <input type="text" name = 'class_name' value = '{{student.class_name}}'>
+    <textarea name="description" rows="5" cols="40">{{student.description}}</textarea>
+    <input type="text" name = 'interests' value = '{{student.interests}}'>
+    <input type="text" name = 'career_choice' value = '{{student.career_choice}}'>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% endblock %}
