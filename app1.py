@@ -59,7 +59,8 @@ def login():
 def dashboard():
     if 'user_email' not in session:
         return redirect(url_for('home'))
-    return render_template('dashboard.html', email = session['user_email'])
+    recent_students = Student.query.filter_by(user_id = session["user_id"]).order_by(Student.id.desc()).limit(3).all()
+    return render_template('dashboard.html', email = session['user_email'], recent_students = recent_students)
 
 @app.route("/students")
 def students():
