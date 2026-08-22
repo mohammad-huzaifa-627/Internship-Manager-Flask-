@@ -14,10 +14,10 @@
     <label for="option2"> Female</label>
     <input type ='radio' name = 'gender' id="option2" value = "Female" {% if student.gender == "Female" %}checked{% endif %}>
     
-    <input type="text" name = 'class_name' value = '{{student.class_name}}'>
-    <textarea name="description" rows="5" cols="40">{{student.description}}</textarea>
-    <input type="text" name = 'interests' value = '{{student.interests}}'>
-    <input type="text" name = 'career_choice' value = '{{student.career_choice}}'>
+    <input type="text" name = 'class_name'placeholder="Class Name" value = '{{student.class_name}}'>
+    <textarea name="description" rows="5" cols="40" placeholder="Description">{{student.description}}</textarea>
+    <input type="text" name = 'interests' placeholder="interests" = '{{student.interests}}'>
+    <input type="text" name = 'career_choice' placeholder="Career Choice" value = '{{student.career_choice}}'>
 
     <button type="submit">Save Changes</button>
 </form>
