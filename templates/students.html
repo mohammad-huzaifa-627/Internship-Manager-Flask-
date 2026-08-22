@@ -14,6 +14,9 @@
 
 <ul>
     {% for student in students %}
+    {% if student.profile_pic %}
+        <img src="{{url_for('static', filename='uploads/' + student.profile_pic)}}" width="80">
+    {% endif %}
     <li>{{ student.name }} - {{student.class_name}}
     <a href="{{url_for('edit_student', student_id = student.id) }}">Edit</a>
     <form action="{{url_for('delete_student', student_id = student.id) }}" method = 'post' style="display: inline;">

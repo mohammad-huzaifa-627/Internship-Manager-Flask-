@@ -9,6 +9,9 @@
     <h2>Recently Added Students</h2>
 <div style="display: flex; gap:20px;">
     {% for student in recent_students %}
+     {% if student.profile_pic %}
+        <img src="{{url_for('static', filename='uploads/' + student.profile_pic)}}" width="80">
+    {% endif %}
     <div style="border: 2px solid black; padding: 20px; width:200px;">
         <h3>{{ student.name }}</h3>
         <p>{{ student.class_name }}</p>

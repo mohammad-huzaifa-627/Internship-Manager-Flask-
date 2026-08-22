@@ -4,7 +4,7 @@
 
 {% block content %}
 <p></p>
-<form action="/new_student" method="post">
+<form action="/new_student" method="post" enctype="multipart/form-data">
 <input type="text" name="name" placeholder="Name">
 <input type="number" name="age" placeholder="Age">
 <p>Gender</p>
@@ -16,7 +16,8 @@
 <textarea  name="description" placeholder="Description" rows="5" cols="40"></textarea>
 <input type="text" name="interests" placeholder="Interests">
 <input type="text" name="career_choice" placeholder="Career Choices">
-<input type="text" name="prf_pic" placeholder="profile_pic"> 
+
+<input type="file" name="profile_pic" placeholder="profile_pic" accept="image/*"> 
 
 <button type="submit">Save Profile</button>
 

@@ -2,11 +2,13 @@ from flask import Flask, render_template, request, session, url_for, redirect, f
 from flask_sqlalchemy import SQLAlchemy
 from dotenv import load_dotenv
 import os
+from werkzeug.utils import secure_filename
 
 load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY')
+app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
 db= SQLAlchemy(app)
 
@@ -83,6 +85,12 @@ def new_student():
     g_interests = request.form['interests']
     g_career_choice = request.form["career_choice"]
 
+    file = request.files.get('profile_pic')
+    filename = None
+    if file and file.filename != '':
+        filename = secure_filename(file.filename)
+        file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+
     new_student = Student(
         name = g_name,
         age = g_age,
@@ -91,6 +99,7 @@ def new_student():
         description = g_description,
         interests = g_interests,
         career_choice = g_career_choice,
+        profile_pic = filename, 
         user_id = session['user_id']
     )
 
