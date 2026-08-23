@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<form action = "{{url_for('edit_student', student_id = student.id) }}" method = 'post'>
+<form action = "{{url_for('edit_student', student_id = student.id) }}" method = 'post' enctype="multipart/form-data">
     <input type="text" name = 'name' value = '{{student.name}}'>
     <input type="number" name = 'age' value = '{{student.age}}'>
 
@@ -16,8 +16,14 @@
     
     <input type="text" name = 'class_name'placeholder="Class Name" value = '{{student.class_name}}'>
     <textarea name="description" rows="5" cols="40" placeholder="Description">{{student.description}}</textarea>
-    <input type="text" name = 'interests' placeholder="interests" = '{{student.interests}}'>
+    <input type="text" name = 'interests' placeholder="interests" value = '{{student.interests}}'>
     <input type="text" name = 'career_choice' placeholder="Career Choice" value = '{{student.career_choice}}'>
+
+    {% if student.profile_pic %}
+        <p>Current Picture</p>
+        <img src="{{url_for('static', filename='uploads/' + student.profile_pic) }}" width="80">
+    {% endif %}
+    <input type="file" name="profile_pic" accept="image/*">
 
     <button type="submit">Save Changes</button>
 </form>

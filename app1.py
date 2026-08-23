@@ -144,6 +144,12 @@ def edit_student(student_id):
         student.description = request.form["description"]
         student.interests = request.form["interests"]
         student.career_choice = request.form["career_choice"]
+        
+        file = request.files.get('profile_pic')
+        if file and file.filename != "":
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            student.profile_pic = filename
 
         db.session.commit()
         flash(f"{student.name}'s profile has been updated.")
